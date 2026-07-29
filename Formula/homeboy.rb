@@ -1,36 +1,16 @@
 class Homeboy < Formula
   desc "Headless automation for agentic software engineering workflows"
   homepage "https://github.com/Extra-Chill/homeboy"
-  version "0.286.5"
-  if OS.mac?
-    if Hardware::CPU.arm?
-      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.286.5/homeboy-aarch64-apple-darwin.tar.xz"
-      sha256 "c6671430e2cfe3c3169de39c73929c56fe55edbcc8df6da16c80fc21a250ff66"
-    end
-    if Hardware::CPU.intel?
-      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.286.5/homeboy-x86_64-apple-darwin.tar.xz"
-      sha256 "ce44cefc8a31ec2c4f7b2bc212c3f3678ddbddfb6063be5c64108112ef2a0951"
-    end
-  end
-  if OS.linux?
-    if Hardware::CPU.arm?
-      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.286.5/homeboy-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "78e37dbdadbc658cc4ba72397dff523e859de099c5703dd4d7f1e6fc647edf68"
-    end
-    if Hardware::CPU.intel?
-      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.286.5/homeboy-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "7a88a7d8c7b9d93096564a9fd28e762b409ad7cdd10c0e6a5447fb62a2f994e5"
-    end
+  version "0.322.1"
+  if OS.mac? && Hardware::CPU.arm?
+    url "https://github.com/Extra-Chill/homeboy/releases/download/v0.322.1/homeboy-aarch64-apple-darwin.tar.xz"
+    sha256 "6c9f5de047d081fcf61294dcb09abeec5cb6f6308ebe947f50dd2639d6fce371"
   end
   license "MIT"
 
   BINARY_ALIASES = {
     "aarch64-apple-darwin": {},
-    "aarch64-unknown-linux-gnu": {},
-    "x86_64-apple-darwin": {},
-    "x86_64-pc-windows-gnu": {},
-    "x86_64-unknown-linux-gnu": {}
-  }
+  }.freeze
 
   def target_triple
     cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"
@@ -48,18 +28,7 @@ class Homeboy < Formula
   end
 
   def install
-    if OS.mac? && Hardware::CPU.arm?
-      bin.install "bench-audit-self", "homeboy"
-    end
-    if OS.mac? && Hardware::CPU.intel?
-      bin.install "bench-audit-self", "homeboy"
-    end
-    if OS.linux? && Hardware::CPU.arm?
-      bin.install "bench-audit-self", "homeboy"
-    end
-    if OS.linux? && Hardware::CPU.intel?
-      bin.install "bench-audit-self", "homeboy"
-    end
+    bin.install "bench-audit-self", "homeboy" if OS.mac? && Hardware::CPU.arm?
 
     install_binary_aliases!
 
