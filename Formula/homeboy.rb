@@ -1,10 +1,10 @@
 class Homeboy < Formula
   desc "Headless automation for agentic software engineering workflows"
   homepage "https://github.com/Extra-Chill/homeboy"
-  version "0.328.1"
+  version "0.333.0"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/Extra-Chill/homeboy/releases/download/v0.328.1/homeboy-aarch64-apple-darwin.tar.xz"
-    sha256 "8d932c14e3c994b40b374f7f92c8700ec2e4c7dffe52971db7874172039460ea"
+    url "https://github.com/Extra-Chill/homeboy/releases/download/v0.333.0/homeboy-aarch64-apple-darwin.tar.xz"
+    sha256 "ca4334ee7dec5ca5a57e6253e8a9d3e03e69109ea3cb41e3efd19a9d628e0f26"
   end
   license "MIT"
 
