@@ -1,21 +1,21 @@
 class Homeboy < Formula
   desc "Headless automation for agentic software engineering workflows"
   homepage "https://github.com/Extra-Chill/homeboy"
-  version "0.576.0"
+  version "0.577.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.576.0/homeboy-aarch64-apple-darwin.tar.xz"
-      sha256 "0a668730a5f7899284ab84065a1cb60b065f1129c2174b8321ff14a98464f161"
+      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.577.0/homeboy-aarch64-apple-darwin.tar.xz"
+      sha256 "1c139769ca9337ba1ba3cdc3da57009e35fd96299682c05951e484bdb401b01b"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.576.0/homeboy-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "bda86b98458b4a9d9eabba55e29b8ba96628b7bf6f6248a58e7c5f48c0fec457"
+      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.577.0/homeboy-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "d9954d757b17f3188db5d6a56df94772160ef26f442124001e75c4f2c20f4c9c"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.576.0/homeboy-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "8f23a04230964b35b181cf24a39af77f4544deab6a3494c521cc0dfe20cb62dd"
+      url "https://github.com/Extra-Chill/homeboy/releases/download/v0.577.0/homeboy-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "aa5dc1db9a6c37285a9bb08f8074ce42ddc7d2768768e81965e726eb91b53ec4"
     end
   end
   license "MIT"
